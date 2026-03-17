@@ -6003,6 +6003,92 @@
                 </div>
             </footer>
         </div>
+
+        <!-- New UI Container -->
+        <div id="new-ui-container" style="display: none; width: 100%; height: 100vh; display: flex;">
+            <aside class="new-sidebar">
+                <div class="new-sidebar-header">
+                    <div class="new-sidebar-logo">𝌚</div>
+                    <h1 class="new-sidebar-title">Music</h1>
+                </div>
+
+                <div class="new-sidebar-content">
+                    <div class="new-sidebar-section">
+                        <h3 class="new-sidebar-section-title">Menu</h3>
+                        <nav class="new-sidebar-nav">
+                            <button class="new-sidebar-link active" data-page="albums">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 6v6l4 2"></path>
+                                </svg>
+                                Albums
+                            </button>
+                            <button class="new-sidebar-link" data-page="tracks">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 12.9936C4 9.69087 6.68629 7 10 7C13.3137 7 16 9.69087 16 12.9936"></path>
+                                    <circle cx="10" cy="13" r="5"></circle>
+                                </svg>
+                                Tracks
+                            </button>
+                            <button class="new-sidebar-link" data-page="artists">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                Artists
+                            </button>
+                            <button class="new-sidebar-link" data-page="favorites">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                </svg>
+                                Favorites
+                            </button>
+                        </nav>
+                    </div>
+
+                    <div class="new-sidebar-section">
+                        <h3 class="new-sidebar-section-title">Tools</h3>
+                        <nav class="new-sidebar-nav">
+                            <button class="new-sidebar-link" data-page="admin">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 6V4m0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4m0 2v12m8-6a8 8 0 1 1-16 0 8 8 0 0 1 16 0"></path>
+                                </svg>
+                                Admin
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="new-sidebar-footer">
+                    <button class="new-sidebar-link" id="toggle-old-ui">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 14l6-6m0 0L9 8m6 6l6-6m0 0l-6 6"></path>
+                        </svg>
+                        Classic UI
+                    </button>
+                </div>
+            </aside>
+
+            <div class="new-grid-layout">
+                <div class="new-grid-header">
+                    <h1 class="new-grid-title">Albums</h1>
+                    <input type="text" class="new-grid-search" placeholder="Search albums...">
+                </div>
+                <div class="new-grid-content">
+                    <div class="loading-grid">
+                        <div class="loading-card"></div>
+                        <div class="loading-card"></div>
+                        <div class="loading-card"></div>
+                        <div class="loading-card"></div>
+                        <div class="loading-card"></div>
+                        <div class="loading-card"></div>
+                        <div class="loading-card"></div>
+                        <div class="loading-card"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <script src="https://cdn.jsdelivr.net/npm/pocketbase@0.21.3/dist/pocketbase.umd.js"></script>
         <script type="module" src="/js/app.js"></script>
     </body>

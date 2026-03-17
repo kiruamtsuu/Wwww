@@ -28,6 +28,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { openEditProfile } from './profile.js';
 import { ThemeStore } from './themeStore.js';
 import './commandPalette.js';
+import { newUIManager } from './ui-new.js';
 
 import { initTracker } from './tracker.js';
 import {
@@ -2797,6 +2798,42 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
             headerAccountImg.style.display = 'none';
             headerAccountIcon.style.display = 'block';
+        });
+    }
+
+    // Initialize New UI
+    console.log('Initializing New UI...');
+    setTimeout(() => {
+        newUIManager.initialize().catch(err => {
+            console.error('Failed to initialize New UI:', err);
+        });
+    }, 500);
+
+    // Setup UI Toggle
+    const oldAppContainer = document.querySelector('.app-container');
+    const newUIContainer = document.getElementById('new-ui-container');
+
+    // Button to switch to new UI
+    const switchToNewUIBtn = document.createElement('button');
+    switchToNewUIBtn.className = 'btn-icon';
+    switchToNewUIBtn.title = 'Switch to Modern UI';
+    switchToNewUIBtn.innerHTML = '✨';
+    switchToNewUIBtn.style.cssText = 'position: fixed; bottom: 100px; right: 20px; z-index: 1000; background: var(--accent); color: white; border-radius: 50%; width: 50px; height: 50px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;';
+
+    switchToNewUIBtn.addEventListener('click', () => {
+        oldAppContainer.style.display = 'none';
+        newUIContainer.style.display = 'flex';
+    });
+
+    document.body.appendChild(switchToNewUIBtn);
+
+    // Button to switch back to old UI
+    const switchToOldUIBtn = document.getElementById('toggle-old-ui');
+    if (switchToOldUIBtn) {
+        switchToOldUIBtn.addEventListener('click', () => {
+            newUIContainer.style.display = 'none';
+            oldAppContainer.style.display = 'flex';
+            switchToNewUIBtn.style.display = 'flex';
         });
     }
 });

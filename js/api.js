@@ -1,4 +1,5 @@
 //js/api.js
+import { supabaseAdapter } from './supabase-adapter.js';
 import {
     RATE_LIMIT_ERROR_MESSAGE,
     deriveTrackQuality,
@@ -21,6 +22,7 @@ import { triggerDownload, applyAudioPostProcessing } from './download-utils.ts';
 import { isCustomFormat } from './ffmpegFormats.ts';
 import { DownloadProgress } from './progressEvents.js';
 import { resolveDownloadTotalBytes } from './downloadProgressUtils.js';
+
 
 export const DASH_MANIFEST_UNAVAILABLE_CODE = 'DASH_MANIFEST_UNAVAILABLE';
 export { resolveDownloadTotalBytes };
@@ -1224,27 +1226,33 @@ export class LosslessAPI {
         return result;
     }
 
-    async getStreamUrl(id, quality = 'HI_RES_LOSSLESS') {
-        const cacheKey = `stream_${id}_${quality}`;
+async getStreamUrl(id, quality = 'HI_RES_LOSSLESS') {
+    // 🔵 Vérifie d'abord Supabase
+    try {
+        const streamUrl = await supabaseAdapter.getStreamUrl(id);
+        if (streamUrl) return streamUrl;
+    } catch { /* pas dans Supabase, continue vers Tidal */ }
 
-        if (this.streamCache.has(cacheKey)) {
-            return this.streamCache.get(cacheKey);
+    const cacheKey = `stream_${id}_${quality}`;
+
+    if (this.streamCache.has(cacheKey)) {
+        return this.streamCache.get(cacheKey);
+    }
+
+    const lookup = await this.getTrack(id, quality);
+
+    let streamUrl;
+    if (lookup.originalTrackUrl) {
+        streamUrl = lookup.originalTrackUrl;
+    } else {
+        streamUrl = this.extractStreamUrlFromManifest(lookup.info.manifest);
+        if (!streamUrl) {
+            throw new Error('Could not resolve stream URL');
         }
+    }
 
-        const lookup = await this.getTrack(id, quality);
-
-        let streamUrl;
-        if (lookup.originalTrackUrl) {
-            streamUrl = lookup.originalTrackUrl;
-        } else {
-            streamUrl = this.extractStreamUrlFromManifest(lookup.info.manifest);
-            if (!streamUrl) {
-                throw new Error('Could not resolve stream URL');
-            }
-        }
-
-        this.streamCache.set(cacheKey, streamUrl);
-        return streamUrl;
+    this.streamCache.set(cacheKey, streamUrl);
+    return streamUrl;
     }
 
     async getVideoStreamUrl(id) {
