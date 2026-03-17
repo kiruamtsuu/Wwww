@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 
 // Configuration Supabase - À configurer avec tes clés
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || localStorage.getItem('supabase_url') || 'https://yborbbfizcceklmdctlj.supabase.co';
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_KEY || localStorage.getItem('supabase_key') || 'sb_publishable_7AuAXyVD9UJ9eYhHOqyuDA_Zftfi7NL';
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || localStorage.getItem('supabase_url') || 'https://your-project.supabase.co';
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_KEY || localStorage.getItem('supabase_key') || 'your-anon-key';
 
 class SupabaseManager {
     constructor() {
@@ -35,14 +35,33 @@ class SupabaseManager {
         this.client = createClient(url, key);
     }
 
-    // Albums
+    // Albums - with flexible column mapping
     async getAlbums() {
         const { data, error } = await this.client
             .from('albums')
             .select('*')
             .order('created_at', { ascending: false });
-        
+
         if (error) throw error;
+
+        // Auto-detect and normalize album data
+        if (data && data.length > 0) {
+            const first = data[0];
+            console.log('Album structure detected:', Object.keys(first));
+
+            return data.map(album => ({
+                id: album.id,
+                title: album.title || album.name || album.album_name || '',
+                artist: album.artist || album.artist_name || album.artists || '',
+                release_year: album.release_year || album.year || null,
+                description: album.description || album.bio || '',
+                cover_url: album.cover_url || album.cover || album.image_url || album.image || null,
+                created_at: album.created_at || new Date().toISOString(),
+                // Keep original data too
+                ...album
+            }));
+        }
+
         return data || [];
     }
 

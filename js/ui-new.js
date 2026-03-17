@@ -85,21 +85,24 @@ class NewUIManager {
             const content = document.querySelector('.new-grid-content');
             if (!content) return;
 
-            content.innerHTML = '<div class="loading-grid">' + 
-                Array(8).fill('<div class="loading-card"></div>').join('') + 
+            content.innerHTML = '<div class="loading-grid">' +
+                Array(8).fill('<div class="loading-card"></div>').join('') +
                 '</div>';
 
             this.albums = await supabaseManager.getAlbums();
-            
+
+            // DEBUG: Log what we got
+            console.log('Albums loaded:', this.albums);
+
             if (this.albums.length === 0) {
-                this.renderEmptyState('No albums found');
+                this.renderEmptyState('No albums found. Check console for errors.');
                 return;
             }
 
             this.renderAlbumGrid();
         } catch (error) {
             console.error('Failed to load albums:', error);
-            this.renderError('Failed to load albums');
+            this.renderError('Failed to load albums: ' + error.message);
         }
     }
 
