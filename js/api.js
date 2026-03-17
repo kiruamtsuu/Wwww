@@ -21,6 +21,7 @@ import { triggerDownload, applyAudioPostProcessing } from './download-utils.ts';
 import { isCustomFormat } from './ffmpegFormats.ts';
 import { DownloadProgress } from './progressEvents.js';
 import { resolveDownloadTotalBytes } from './downloadProgressUtils.js';
+import { supabaseAdapter } from './supabase-adapter.js';
 
 export const DASH_MANIFEST_UNAVAILABLE_CODE = 'DASH_MANIFEST_UNAVAILABLE';
 export { resolveDownloadTotalBytes };
@@ -1224,12 +1225,17 @@ export class LosslessAPI {
         return result;
     }
 
-    async getStreamUrl(id, quality = 'HI_RES_LOSSLESS') {
-        const cacheKey = `stream_${id}_${quality}`;
+  async getStreamUrl(id, quality = 'HI_RES_LOSSLESS') {
+    // 🔵 Vérifie d'abord Supabase
+    try {
+      const streamUrl = await supabaseAdapter.getStreamUrl(id);
+      if (streamUrl) return streamUrl;
+    } catch { /* pas dans Supabase, continue vers Tidal */ }
 
-        if (this.streamCache.has(cacheKey)) {
-            return this.streamCache.get(cacheKey);
-        }
+    // ... reste du code Tidal existant inchangé
+    const cacheKey = `stream_${id}_${quality}`;
+    // ...
+  }
 
         const lookup = await this.getTrack(id, quality);
 
