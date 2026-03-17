@@ -1226,17 +1226,34 @@ export class LosslessAPI {
         return result;
     }
 
-  async getStreamUrl(id, quality = 'HI_RES_LOSSLESS') {
+async getStreamUrl(id, quality = 'HI_RES_LOSSLESS') {
     // 🔵 Vérifie d'abord Supabase
     try {
-      const streamUrl = await supabaseAdapter.getStreamUrl(id);
-      if (streamUrl) return streamUrl;
+        const streamUrl = await supabaseAdapter.getStreamUrl(id);
+        if (streamUrl) return streamUrl;
     } catch { /* pas dans Supabase, continue vers Tidal */ }
 
-    // ... reste du code Tidal existant inchangé
     const cacheKey = `stream_${id}_${quality}`;
-    // ...
-  }
+
+    if (this.streamCache.has(cacheKey)) {
+        return this.streamCache.get(cacheKey);
+    }
+
+    const lookup = await this.getTrack(id, quality);
+
+    let streamUrl;
+    if (lookup.originalTrackUrl) {
+        streamUrl = lookup.originalTrackUrl;
+    } else {
+        streamUrl = this.extractStreamUrlFromManifest(lookup.info.manifest);
+        if (!streamUrl) {
+            throw new Error('Could not resolve stream URL');
+        }
+    }
+
+    this.streamCache.set(cacheKey, streamUrl);
+    return streamUrl;
+}
 
         const lookup = await this.getTrack(id, quality);
 
