@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 
 // Configuration Supabase - À configurer avec tes clés
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || localStorage.getItem('supabase_url') || 'https://your-project.supabase.co';
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_KEY || localStorage.getItem('supabase_key') || 'your-anon-key';
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || localStorage.getItem('supabase_url') || 'https://yborbbfizcceklmdctlj.supabase.co';
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_KEY || localStorage.getItem('supabase_key') || 'sb_publishable_7AuAXyVD9UJ9eYhHOqyuDA_Zftfi7NL';
 
 class SupabaseManager {
     constructor() {
